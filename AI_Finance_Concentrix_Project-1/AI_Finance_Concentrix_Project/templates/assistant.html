@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant{% endblock %}
+{% block page_heading %}Your Financial Assistant{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Module 4 · Ask simple questions about budgeting, expenses and savings.</p></div>
+<section class="assistant-layout"><div class="assistant-card">
+<div class="assistant-header"><div class="assistant-avatar">✧</div><div><h3>FinWise Assistant</h3><p><span class="status-dot"></span> Ready to help · Demo mode</p></div></div>
+<div class="chat-body"><div class="chat-message bot">Hello! I'm your finance helper. Ask me about your recorded balance, expenses, budget or savings.</div>
+{% if answer %}<div class="chat-message user">{{ question }}</div><div class="chat-message bot">{{ answer }}</div>{% endif %}
+</div>
+<form method="POST" class="chat-form"><input name="question" placeholder="Ask: What is my balance?" required><button class="btn primary" type="submit">Ask →</button></form>
+</div><div class="panel prompt-panel"><h3>Try asking</h3><p>Choose a question and type it in the chat.</p><ul><li>What is my balance?</li><li>Show my expenses</li><li>How can I save money?</li><li>How do I plan a budget?</li><li>What should I know before investing?</li></ul><div class="notice small">This is a rule-based educational chatbot. It does not connect to an external AI service.</div></div></section>
+{% endblock %}

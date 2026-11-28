@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Good day! Here's your money snapshot.{% endblock %}
+{% block content %}
+<section class="welcome-strip"><div><span class="pill">OVERVIEW</span><h2>Make every financial decision count.</h2><p>Track money, understand spending and build healthier financial habits.</p></div><div class="welcome-icon">✦</div></section>
+<section class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span>Total income</span><span class="stat-icon green">↗</span></div><strong>₹{{ "{:,.0f}".format(income) }}</strong><small>All recorded income</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon red">↘</span></div><strong>₹{{ "{:,.0f}".format(expenses) }}</strong><small>All recorded expenses</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Available balance</span><span class="stat-icon purple">₹</span></div><strong>₹{{ "{:,.0f}".format(balance) }}</strong><small>Income minus expenses</small></div>
+</section>
+<section class="content-grid">
+  <div class="panel"><div class="panel-head"><div><h3>Spending by category</h3><p>Understand where your money goes</p></div><a class="text-link" href="{{ url_for('analysis') }}">View analysis →</a></div>
+    {% if categories %}<div class="chart-wrap"><canvas id="expenseChart"></canvas></div>{% else %}<div class="empty-state">No expense data yet. Add a transaction to view the chart.</div>{% endif %}
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>Budget health</h3><p>Recorded spending vs planned limits</p></div><a class="text-link" href="{{ url_for('budget') }}">Manage →</a></div>
+    {% for b in budgets[:5] %}{% set pct = (b.spent / b.monthly_limit * 100) if b.monthly_limit else 0 %}
+      <div class="budget-line"><div class="line-label"><strong>{{ b.category }}</strong><span>₹{{ "{:,.0f}".format(b.spent) }} / ₹{{ "{:,.0f}".format(b.monthly_limit) }}</span></div><div class="progress"><span style="width:{{ [pct,100]|min }}%;"></span></div></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="panel"><div class="panel-head"><div><h3>Recent transactions</h3><p>Your latest recorded money movements</p></div><a class="text-link" href="{{ url_for('transactions_page') }}">All transactions →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Type</th><th class="right">Amount</th></tr></thead><tbody>
+{% for t in transactions %}<tr><td><strong>{{ t.description }}</strong></td><td>{{ t.category }}</td><td>{{ t.txn_date }}</td><td><span class="tag {{ 'income' if t.txn_type == 'Income' else 'expense' }}">{{ t.txn_type }}</span></td><td class="right amount {{ 'positive' if t.txn_type == 'Income' else 'negative' }}">{{ '+' if t.txn_type == 'Income' else '−' }}₹{{ "{:,.2f}".format(t.amount) }}</td></tr>{% else %}<tr><td colspan="5">No transactions yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
+{% block scripts %}
+<script>
+const labels = {{ categories|map(attribute='category')|list|tojson }};
+const values = {{ categories|map(attribute='total')|list|tojson }};
+const canvas = document.getElementById('expenseChart');
+if (canvas && labels.length) new Chart(canvas,{type:'doughnut',data:{labels,datasets:[{data:values,backgroundColor:['#6658e8','#21b8a6','#f5a94a','#ef6b83','#5b9ded','#9b83d8'],borderWidth:0}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+</script>
+{% endblock %}

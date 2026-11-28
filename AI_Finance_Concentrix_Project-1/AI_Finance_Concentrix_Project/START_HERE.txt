@@ -1,0 +1,24 @@
+FINWISE AI - QUICK START
+
+1. Extract this ZIP.
+2. Open the extracted folder in VS Code.
+3. Open Terminal > New Terminal.
+4. Run: py -m venv .venv
+5. Run: .venv\Scripts\activate
+6. Run: python -m pip install -r requirements.txt
+7. Run: python app.py
+8. Open http://127.0.0.1:5000 in your browser.
+
+If 'py' is not recognised, use 'python' instead.
+The SQLite database is created automatically.
+
+Files included:
+- app.py: Flask application
+- requirements.txt: Python dependency list
+- templates/: website pages
+- static/: CSS and JavaScript assets
+- Project_Report.docx: editable project report
+- Project_Presentation.pptx: 10-slide presentation
+- README.md: full setup guide
+
+Company context note: Concentrix is used only for academic context. This is not an official company system and contains no confidential company data.

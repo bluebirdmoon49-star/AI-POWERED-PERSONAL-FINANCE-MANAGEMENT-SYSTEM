@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Budget Planner{% endblock %}
+{% block page_heading %}Budget & Savings Planner{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Module 3 · Plan category-wise limits and monitor your spending.</p></div>
+<section class="panel form-panel"><div class="panel-head"><div><h3>Create or update a budget</h3><p>Saving the same category updates its existing limit</p></div></div>
+<form method="POST" class="form-grid budget-form"><label>Category<input name="category" placeholder="e.g. Food" required></label><label>Monthly limit (₹)<input type="number" name="monthly_limit" min="0" step="0.01" placeholder="5000" required></label><div class="form-action"><button class="btn primary" type="submit">Save budget</button></div></form></section>
+<section class="budget-cards">{% for b in budgets %}{% set pct = (b.spent / b.monthly_limit * 100) if b.monthly_limit else 0 %}<div class="panel budget-card"><div class="line-label"><h3>{{ b.category }}</h3><span class="tag {{ 'expense' if pct > 100 else 'income' }}">{{ 'Over limit' if pct > 100 else 'On track' }}</span></div><strong class="budget-number">₹{{ "{:,.0f}".format(b.spent) }}</strong><p>spent of ₹{{ "{:,.0f}".format(b.monthly_limit) }}</p><div class="progress"><span class="{{ 'over' if pct > 100 else '' }}" style="width:{{ [pct,100]|min }}%;"></span></div><small>{{ "{:.0f}".format(pct) }}% of planned limit used</small></div>{% endfor %}</section>
+<div class="notice"><strong>Savings habit:</strong> Try setting aside a small fixed amount as soon as income arrives. Review your budget weekly.</div>
+{% endblock %}

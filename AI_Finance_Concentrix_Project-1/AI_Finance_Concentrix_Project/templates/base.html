@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}FinWise AI{% endblock %} | Concentrix Project</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">F</div><div><strong>FinWise AI</strong><small>Finance Intelligence</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">▦ <span>Dashboard</span></a>
+        <a href="{{ url_for('transactions_page') }}" class="{% if request.endpoint == 'transactions_page' %}active{% endif %}">↕ <span>Transactions</span></a>
+        <a href="{{ url_for('analysis') }}" class="{% if request.endpoint == 'analysis' %}active{% endif %}">◉ <span>AI Analysis</span></a>
+        <a href="{{ url_for('budget') }}" class="{% if request.endpoint == 'budget' %}active{% endif %}">▤ <span>Budget Planner</span></a>
+        <a href="{{ url_for('assistant') }}" class="{% if request.endpoint == 'assistant' %}active{% endif %}">✧ <span>AI Assistant</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="profile-avatar">M</div><div><strong>Project Demo</strong><small>Student workspace</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">CONCENTRIX · ACADEMIC PROJECT</span><h1>{% block page_heading %}Financial Overview{% endblock %}</h1></div><div class="top-right"><span class="status-dot"></span> Demo environment</div></header>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>FinWise AI · Educational prototype · Not an official Concentrix product</footer>
+    </main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

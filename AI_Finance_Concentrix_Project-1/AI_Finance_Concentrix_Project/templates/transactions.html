@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Transactions{% endblock %}
+{% block page_heading %}Income & Expense Management{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Module 1 · Record and organise every transaction in one place.</p></div>
+<section class="panel form-panel"><div class="panel-head"><div><h3>Add a transaction</h3><p>Enter a source of income or an expense</p></div><span class="pill">NEW ENTRY</span></div>
+<form method="POST" class="form-grid">
+  <label>Date<input type="date" name="txn_date" value="{{ today }}" required></label>
+  <label>Description<input name="description" placeholder="e.g. Monthly salary" required></label>
+  <label>Category<select name="category" required><option value="">Choose category</option><option>Salary</option><option>Other income</option><option>Food</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Entertainment</option><option>Health</option><option>Education</option><option>Other</option></select></label>
+  <label>Type<select name="txn_type" required><option>Expense</option><option>Income</option></select></label>
+  <label>Amount (₹)<input type="number" name="amount" min="0.01" step="0.01" placeholder="0.00" required></label>
+  <div class="form-action"><button class="btn primary" type="submit">＋ Add transaction</button></div>
+</form></section>
+<section class="panel"><div class="panel-head"><div><h3>Transaction history</h3><p>{{ transactions|length }} recorded entries</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Type</th><th class="right">Amount</th><th></th></tr></thead><tbody>
+{% for t in transactions %}<tr><td><strong>{{ t.description }}</strong></td><td>{{ t.category }}</td><td>{{ t.txn_date }}</td><td><span class="tag {{ 'income' if t.txn_type == 'Income' else 'expense' }}">{{ t.txn_type }}</span></td><td class="right amount {{ 'positive' if t.txn_type == 'Income' else 'negative' }}">₹{{ "{:,.2f}".format(t.amount) }}</td><td><form method="POST" action="{{ url_for('delete_transaction', txn_id=t.id) }}" onsubmit="return confirm('Delete this transaction?')"><button class="icon-btn" title="Delete">×</button></form></td></tr>{% else %}<tr><td colspan="6">No transactions found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

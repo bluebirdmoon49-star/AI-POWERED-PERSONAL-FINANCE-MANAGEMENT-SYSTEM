@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}AI Analysis{% endblock %}
+{% block page_heading %}AI Financial Analysis{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Module 2 · Turn transaction records into useful financial insights.</p></div>
+<section class="stats-grid three">
+<div class="stat-card"><div class="stat-top"><span>Income</span><span class="stat-icon green">↗</span></div><strong>₹{{ "{:,.0f}".format(income) }}</strong><small>Total recorded income</small></div>
+<div class="stat-card"><div class="stat-top"><span>Expenses</span><span class="stat-icon red">↘</span></div><strong>₹{{ "{:,.0f}".format(expenses) }}</strong><small>Total recorded expenses</small></div>
+<div class="stat-card"><div class="stat-top"><span>Savings rate</span><span class="stat-icon purple">%</span></div><strong>{{ "{:.1f}".format(savings_rate) }}%</strong><small>(Income − expenses) ÷ income</small></div>
+</section>
+<section class="content-grid"><div class="panel"><div class="panel-head"><div><h3>Expense distribution</h3><p>Category-wise spending</p></div></div><div class="chart-wrap large"><canvas id="analysisChart"></canvas></div></div>
+<div class="panel insight-panel"><div class="panel-head"><div><span class="pill">SMART INSIGHTS</span><h3>Financial observations</h3></div><div class="sparkle">✧</div></div>
+{% for insight in insights %}<div class="insight"><span>✦</span><p>{{ insight }}</p></div>{% endfor %}
+<p class="disclaimer">These are simple rule-based insights generated from demo records. They are not predictions or professional financial advice.</p></div></section>
+<section class="panel"><div class="panel-head"><div><h3>Category summary</h3><p>Expense totals by category</p></div></div><div class="table-wrap"><table><thead><tr><th>Category</th><th class="right">Expense total</th></tr></thead><tbody>{% for c in categories %}<tr><td>{{ c.category }}</td><td class="right">₹{{ "{:,.2f}".format(c.total) }}</td></tr>{% else %}<tr><td colspan="2">No expenses available.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
+{% block scripts %}
+<script>
+const labels = {{ categories|map(attribute='category')|list|tojson }};
+const values = {{ categories|map(attribute='total')|list|tojson }};
+const el=document.getElementById('analysisChart');
+if(el) new Chart(el,{type:'bar',data:{labels,datasets:[{label:'Expense (₹)',data:values,backgroundColor:'#7165e8',borderRadius:8}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+</script>
+{% endblock %}
